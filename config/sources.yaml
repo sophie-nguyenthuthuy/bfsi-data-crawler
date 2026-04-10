@@ -1,0 +1,483 @@
+# BFSI Data Crawler - Source Configuration
+# ==========================================
+# type: rss  -> uses generic RSS crawler via feedparser
+# type: html -> uses generic HTML scraper via BeautifulSoup
+#
+# For RSS sources: provide `feeds` list with url + topic
+# For HTML sources: provide `base_url`, `listing_url`, and `selectors`
+
+sources:
+
+  # ============================================================
+  # TIER 1: BFSI-NATIVE MEDIA (Vietnamese-first)
+  # ============================================================
+
+  - id: cafef
+    name: "CafeF"
+    url: "https://cafef.vn"
+    tier: 1
+    group: bfsi_native
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://cafef.vn/thi-truong-chung-khoan.rss"
+        topic: securities
+      - url: "https://cafef.vn/ngan-hang.rss"
+        topic: banking
+      - url: "https://cafef.vn/doanh-nghiep.rss"
+        topic: corporate
+      - url: "https://cafef.vn/kinh-te-vi-mo.rss"
+        topic: macro
+      - url: "https://cafef.vn/bat-dong-san.rss"
+        topic: real_estate
+      - url: "https://cafef.vn/tai-chinh-ca-nhan.rss"
+        topic: personal_finance
+
+  - id: vietnamfinance
+    name: "VietnamFinance"
+    url: "https://vietnamfinance.vn"
+    tier: 1
+    group: bfsi_native
+    language: vi
+    type: html
+    listing_url: "https://vietnamfinance.vn/ngan-hang.htm"
+    selectors:
+      article_links: "h3.title a, h2.title a, .news-item a.title"
+      title: "h1.title, h1.article-title"
+      description: ".article-sapo, .sapo, p.lead"
+      content: ".article-content, .detail-content, #article-body"
+      date: ".post-date, .date, time, .article-date"
+      image: "article img, .featured-img img, .article-img img"
+    extra_listings:
+      - url: "https://vietnamfinance.vn/chung-khoan.htm"
+        topic: securities
+      - url: "https://vietnamfinance.vn/bao-hiem.htm"
+        topic: insurance
+
+  - id: vietstock
+    name: "Vietstock"
+    url: "https://vietstock.vn"
+    tier: 1
+    group: bfsi_native
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://vietstock.vn/rss/chung-khoan.rss"
+        topic: securities
+      - url: "https://vietstock.vn/rss/tai-chinh-doanh-nghiep.rss"
+        topic: corporate_finance
+      - url: "https://vietstock.vn/rss/ngan-hang.rss"
+        topic: banking
+      - url: "https://vietstock.vn/rss/thi-truong.rss"
+        topic: markets
+
+  - id: ndh
+    name: "NDH (Nhịp Cầu Đầu Tư)"
+    url: "https://ndh.vn"
+    tier: 1
+    group: bfsi_native
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://ndh.vn/rss/home.rss"
+        topic: finance
+
+  - id: tinnhanhchungkhoan
+    name: "Tin Nhanh Chứng Khoán"
+    url: "https://tinnhanhchungkhoan.vn"
+    tier: 1
+    group: bfsi_native
+    language: vi
+    type: html
+    listing_url: "https://tinnhanhchungkhoan.vn"
+    selectors:
+      article_links: ".box-category-item a, .news-list a.title, h3.news-title a, h2 a"
+      title: "h1.article-title, h1.title, h1"
+      description: ".article-sapo, .sapo, .description"
+      content: ".article-content, .detail-content, .content-detail"
+      date: ".article-time, .post-date, time, .date"
+      image: ".article-img img, .featured-image img, .detail-img img"
+    extra_listings:
+      - url: "https://tinnhanhchungkhoan.vn/chung-khoan/"
+        topic: securities
+      - url: "https://tinnhanhchungkhoan.vn/tai-chinh-ngan-hang/"
+        topic: banking
+
+  - id: dautu_chungkhoan
+    name: "Đầu Tư Chứng Khoán"
+    url: "https://dautu.kinhtechungkhoan.vn"
+    tier: 1
+    group: bfsi_native
+    language: vi
+    type: html
+    listing_url: "https://dautu.kinhtechungkhoan.vn"
+    selectors:
+      article_links: ".list-news a.title, .news-item h3 a, .article-title a"
+      title: "h1.title, h1.article-title"
+      description: ".sapo, .article-sapo"
+      content: ".article-content, .detail-content"
+      date: ".date, .post-date, time"
+      image: ".featured-img img, .article-img img"
+
+  # ============================================================
+  # BANKING-SPECIFIC / ASSOCIATION / NICHE
+  # ============================================================
+
+  - id: vnba
+    name: "Vietnam Banking Association (VNBA)"
+    url: "https://vnba.org.vn"
+    tier: 2
+    group: banking_niche
+    language: vi
+    type: html
+    listing_url: "https://vnba.org.vn/tin-tuc"
+    selectors:
+      article_links: ".news-list a, .article-list a.title, h3 a, h2 a"
+      title: "h1.title, h1"
+      description: ".sapo, .article-sapo, p.lead"
+      content: ".content, .article-content, #content-area"
+      date: ".date, .post-date, time"
+      image: ".featured-img img, img.thumb"
+
+  - id: vietnamcredit
+    name: "VietnamCredit"
+    url: "https://vietnamcredit.com.vn"
+    tier: 2
+    group: banking_niche
+    language: vi
+    type: html
+    listing_url: "https://vietnamcredit.com.vn/news"
+    selectors:
+      article_links: ".news-item a, .list-news a.title, article a, h3 a"
+      title: "h1, h1.title"
+      description: ".sapo, .article-sapo, .excerpt"
+      content: ".article-content, .content, .post-content"
+      date: ".date, time, .post-date"
+      image: "img.featured, .post-img img"
+
+  - id: vietnambiz
+    name: "VietnamBiz"
+    url: "https://vietnambiz.vn"
+    tier: 2
+    group: banking_niche
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://vietnambiz.vn/ngan-hang.rss"
+        topic: banking
+      - url: "https://vietnambiz.vn/thi-truong.rss"
+        topic: markets
+      - url: "https://vietnambiz.vn/doanh-nghiep.rss"
+        topic: corporate
+
+  - id: tapchinganhang
+    name: "Tạp Chí Ngân Hàng (SBV Magazine)"
+    url: "https://tapchinganhang.gov.vn"
+    tier: 2
+    group: banking_niche
+    language: vi
+    type: html
+    listing_url: "https://tapchinganhang.gov.vn/tin-tuc.htm"
+    selectors:
+      article_links: ".list-news a, .article-list a, .news-title a, h3 a"
+      title: "h1.title, h1"
+      description: ".sapo, .abstract, p.lead"
+      content: ".article-content, .content-detail, #article-content"
+      date: ".date, .post-date, time"
+      image: ".article-img img, img.thumb"
+
+  - id: thoibaonganhang
+    name: "Thời Báo Ngân Hàng"
+    url: "https://thoibaonganhang.vn"
+    tier: 2
+    group: banking_niche
+    language: vi
+    type: html
+    listing_url: "https://thoibaonganhang.vn"
+    selectors:
+      article_links: ".list-news a.title, .news-item h3 a, .box-news a, h2 a, h3 a"
+      title: "h1.title, h1.article-title, h1"
+      description: ".sapo, .lead, .article-sapo"
+      content: ".article-content, .content-news, #content"
+      date: ".post-date, .date, time, .article-meta time"
+      image: ".article-thumb img, .featured-img img"
+
+  # ============================================================
+  # SECURITIES / INVESTMENT RESEARCH
+  # ============================================================
+
+  - id: vndirect_research
+    name: "VnDirect Research"
+    url: "https://www.vndirect.com.vn"
+    tier: 2
+    group: research
+    language: vi
+    type: html
+    listing_url: "https://www.vndirect.com.vn/portal/nghien-cuu-dau-tu/phan-tich-co-phieu.shtml"
+    selectors:
+      article_links: ".research-item a, .report-item a, .content-item a, table a"
+      title: "h1, h2.report-title, .title"
+      description: ".summary, .abstract, .description"
+      content: ".report-content, .content, #mainContent"
+      date: ".date, .post-date, time, td.date"
+      image: ".report-img img, img.thumb"
+
+  - id: ssi_research
+    name: "SSI Research"
+    url: "https://www.ssi.com.vn"
+    tier: 2
+    group: research
+    language: vi
+    type: html
+    listing_url: "https://www.ssi.com.vn/khach-hang-ca-nhan/bao-cao-phan-tich"
+    selectors:
+      article_links: ".report-list a, .analysis-item a, table a, .content a"
+      title: "h1, h2.title, .report-title"
+      description: ".summary, .abstract, p"
+      content: ".content, .report-content, #content"
+      date: ".date, time, .post-date, td"
+      image: "img.thumb, .report-img img"
+
+  - id: fpts_research
+    name: "FPTS Research"
+    url: "https://analysts.fpts.com.vn"
+    tier: 2
+    group: research
+    language: vi
+    type: html
+    listing_url: "https://analysts.fpts.com.vn/bao-cao-phan-tich"
+    selectors:
+      article_links: ".report-item a, .list-report a, table a, .item-title a"
+      title: "h1, .report-title, h2"
+      description: ".abstract, .summary, .excerpt"
+      content: ".report-content, .content, #main-content"
+      date: ".date, time, .report-date"
+      image: "img.thumb, .report-img img"
+
+  # ============================================================
+  # TIER 1: ECONOMY / BUSINESS MEDIA (strong BFSI coverage)
+  # ============================================================
+
+  - id: vneconomy
+    name: "VnEconomy"
+    url: "https://vneconomy.vn"
+    tier: 1
+    group: economy_media
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://vneconomy.vn/tai-chinh.rss"
+        topic: finance
+      - url: "https://vneconomy.vn/chung-khoan.rss"
+        topic: securities
+      - url: "https://vneconomy.vn/ngan-hang.rss"
+        topic: banking
+      - url: "https://vneconomy.vn/bat-dong-san.rss"
+        topic: real_estate
+      - url: "https://vneconomy.vn/kinh-te.rss"
+        topic: economy
+
+  - id: vir
+    name: "Vietnam Investment Review (VIR)"
+    url: "https://vir.com.vn"
+    tier: 1
+    group: economy_media
+    language: en
+    type: html
+    listing_url: "https://vir.com.vn/banking-finance.html"
+    selectors:
+      article_links: ".article-title a, h3.title a, .news-item a, .story-title a"
+      title: "h1.article-title, h1.title, h1"
+      description: ".article-sapo, .sapo, .excerpt, p.lead"
+      content: ".article-content, .story-content, #article-body"
+      date: ".post-date, .article-date, time, .date"
+      image: ".article-img img, .story-img img, .featured-img img"
+    extra_listings:
+      - url: "https://vir.com.vn/economy.html"
+        topic: economy
+      - url: "https://vir.com.vn/companies.html"
+        topic: corporate
+
+  - id: vietnamnet_business
+    name: "VietnamNet Business"
+    url: "https://vietnamnet.vn"
+    tier: 1
+    group: economy_media
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://vietnamnet.vn/rss/kinh-doanh.rss"
+        topic: business
+      - url: "https://vietnamnet.vn/rss/tai-chinh-kinh-doanh.rss"
+        topic: finance
+
+  - id: tuoitre_business
+    name: "Tuổi Trẻ Kinh Doanh"
+    url: "https://tuoitre.vn"
+    tier: 1
+    group: economy_media
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://tuoitre.vn/rss/kinh-doanh.rss"
+        topic: business
+      - url: "https://tuoitre.vn/rss/the-gioi.rss"
+        topic: world_economy
+
+  - id: thanhien_economy
+    name: "Thanh Niên Kinh Tế"
+    url: "https://thanhnien.vn"
+    tier: 1
+    group: economy_media
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://thanhnien.vn/rss/tai-chinh-kinh-doanh.rss"
+        topic: finance_business
+
+  # ============================================================
+  # GENERAL NEWS WITH BFSI SECTIONS
+  # ============================================================
+
+  - id: vnexpress_business
+    name: "VnExpress Business"
+    url: "https://vnexpress.net"
+    tier: 2
+    group: general_bfsi
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://vnexpress.net/rss/kinh-doanh.rss"
+        topic: business
+      - url: "https://vnexpress.net/rss/kinh-doanh/quoc-te.rss"
+        topic: global_economy
+      - url: "https://vnexpress.net/rss/kinh-doanh/vi-mo.rss"
+        topic: macro
+
+  - id: vietnamnews
+    name: "Vietnam News (VNS)"
+    url: "https://vietnamnews.vn"
+    tier: 2
+    group: general_bfsi
+    language: en
+    type: html
+    listing_url: "https://vietnamnews.vn/economy/banking-finance"
+    selectors:
+      article_links: ".article-title a, h3 a, .story a, .news-title a"
+      title: "h1.article-title, h1, .story-title"
+      description: ".article-sapo, .lead, .summary, p.intro"
+      content: ".article-body, .story-body, #article-content"
+      date: ".date, time, .post-date, .story-date"
+      image: ".article-img img, .story-img img"
+
+  - id: dantri_economy
+    name: "Dân Trí Kinh Tế"
+    url: "https://dantri.com.vn"
+    tier: 2
+    group: general_bfsi
+    language: vi
+    type: rss
+    feeds:
+      - url: "https://dantri.com.vn/kinh-doanh.rss"
+        topic: business
+      - url: "https://dantri.com.vn/lao-dong-viec-lam.rss"
+        topic: labor_economy
+
+  # ============================================================
+  # INTERNATIONAL / ENGLISH-LANGUAGE COVERAGE ON VIETNAM
+  # ============================================================
+
+  - id: vietnam_briefing
+    name: "Vietnam Briefing"
+    url: "https://www.vietnam-briefing.com"
+    tier: 2
+    group: international
+    language: en
+    type: rss
+    feeds:
+      - url: "https://www.vietnam-briefing.com/news/feed"
+        topic: business_regulatory
+
+  - id: asian_banking_finance
+    name: "Asian Banking & Finance – Vietnam"
+    url: "https://asianbankingandfinance.net"
+    tier: 2
+    group: international
+    language: en
+    type: html
+    listing_url: "https://asianbankingandfinance.net/country/vietnam"
+    selectors:
+      article_links: ".article-title a, h3.node-title a, .views-field-title a, h2 a"
+      title: "h1.page-header, h1.article-title, h1"
+      description: ".field-body p:first-child, .summary, .teaser"
+      content: ".field-body, .article-body, .node-body"
+      date: ".date-display-single, time, .submitted, .post-date"
+      image: ".field-image img, .article-img img, img.media-element"
+
+  - id: worldbank_vietnam
+    name: "World Bank Vietnam News"
+    url: "https://www.worldbank.org"
+    tier: 3
+    group: international
+    language: en
+    type: html
+    listing_url: "https://www.worldbank.org/en/country/vietnam/news"
+    selectors:
+      article_links: ".item-title a, .list-item a, h3 a, .result-title a"
+      title: "h1.page-title, h1, .article-title"
+      description: ".article-abstract, .summary, .lead"
+      content: ".article-content, .field-content, #content-area"
+      date: ".article-date, time, .date"
+      image: ".article-img img, .hero img"
+
+  # ============================================================
+  # EMERGING / NICHE BFSI INTELLIGENCE
+  # ============================================================
+
+  - id: fiingroup
+    name: "FiinGroup Insights"
+    url: "https://fiingroup.vn"
+    tier: 3
+    group: niche_intelligence
+    language: vi
+    type: html
+    listing_url: "https://fiingroup.vn/tin-tuc"
+    selectors:
+      article_links: ".news-item a, .post-title a, .article-link a, h3 a, h2 a"
+      title: "h1.post-title, h1.article-title, h1"
+      description: ".post-excerpt, .summary, .sapo"
+      content: ".post-content, .article-content, .entry-content"
+      date: ".post-date, time, .date"
+      image: ".post-thumbnail img, .featured-img img"
+
+  - id: vietcap
+    name: "Vietcap Insights"
+    url: "https://www.vcsc.com.vn"
+    tier: 3
+    group: niche_intelligence
+    language: vi
+    type: html
+    listing_url: "https://www.vcsc.com.vn/research-report"
+    selectors:
+      article_links: ".report-item a, .research-list a, table a, h3 a"
+      title: "h1, .report-title, h2"
+      description: ".abstract, .summary, p.lead"
+      content: ".content, .report-content"
+      date: ".date, time, td.date"
+      image: "img.thumb, .report-img img"
+
+  - id: dragon_capital
+    name: "Dragon Capital Insights"
+    url: "https://www.dragoncapital.com"
+    tier: 3
+    group: niche_intelligence
+    language: en
+    type: html
+    listing_url: "https://www.dragoncapital.com/insights"
+    selectors:
+      article_links: ".insight-item a, .post-title a, .card-title a, article a"
+      title: "h1.page-title, h1.article-title, h1"
+      description: ".excerpt, .summary, .intro, p.lead"
+      content: ".article-content, .post-content, .entry-content"
+      date: ".post-date, time, .article-date"
+      image: ".featured-img img, .post-thumbnail img"
